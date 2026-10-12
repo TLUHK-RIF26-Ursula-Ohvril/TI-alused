@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0",
+  "managed_by": "ght",
+  "work_context": {
+    "type": "subject_personal_repo"
+  },
+  "subject": {
+    "id": "b46a302b-9bda-4a80-b613-2f00c6f3373c",
+    "name": "TI kasutamise alused"
+  }
+}

@@ -2,7 +2,7 @@
 
 1\.	
 
-1.  generate a bubbly witches pot with two witches next to it, one bubbly and light the other dark and mysterious  Gemini_Generated_Image_1.jpg
+1.  generate a bubbly witches pot with two witches next to it, one bubbly and light the other dark and mysterious  -> ![esimene pilt](Gemini_Generated_Image_1.jpg)
    2. generate a more close up picture. the colour scheme is more purple, blue pink black and some silver. art style more comic like with lineart. bubble light witch as pink purple light blue color scheme she as a arcane trickster vibe and her hair is blond. Dark witch is glamours hiding her face behind dark and silver veil her nails are black and she has silver jewlery. they are in witches lair that is decorated with books potions ingredients and magic.  Gemini_Generated_Image_2.jpg
 
    2\.

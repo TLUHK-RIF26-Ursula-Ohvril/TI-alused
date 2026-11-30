@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17172d">
+<title>Pythonia — maagiline Pythoni seiklus</title>
+<style>
+:root{color-scheme:dark;--bg:#17172d;--panel:#242441;--panel2:#2e2d50;--ink:#f7f0df;--muted:#c5bfd1;--gold:#f2c879;--violet:#b8a5ff;--teal:#9ed9c6;--red:#f0a0a5;--line:#575373}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#514875 0,#292743 36%,var(--bg) 78%);color:var(--ink);font:16px/1.5 Georgia,serif}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.shell{max-width:1060px;margin:auto;padding:20px 16px 42px}header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px}
+.brand{font-size:1.55rem;font-weight:bold;letter-spacing:.07em;color:var(--gold)}.brand small{display:block;color:var(--muted);font: .7rem Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap}.tool,.secondary{background:#292945;border:1px solid #777091;border-radius:10px;padding:9px 13px}.tool:hover,.secondary:hover{background:#3a385e}
+.hero{text-align:center;padding:24px 8px 18px}.eyebrow{font:bold .73rem Arial,sans-serif;color:var(--teal);letter-spacing:.18em;text-transform:uppercase}
+h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.05;margin:7px 0;color:var(--gold)}.hero p{max-width:690px;margin:10px auto;color:var(--muted)}
+.progress-wrap{display:flex;align-items:center;gap:12px;max-width:620px;margin:18px auto 0;color:var(--muted);font:.85rem Arial,sans-serif}.track{height:9px;background:#111225;border-radius:20px;overflow:hidden;flex:1;border:1px solid var(--line)}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .2s}
+.layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:16px;align-items:start}.panel{background:linear-gradient(145deg,rgba(43,43,73,.98),rgba(29,29,52,.98));border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:0 12px 30px #08091655}
+.panel h2{margin:0 0 12px;color:var(--gold);font-size:1.25rem}.mission-list{display:grid;gap:8px}.mission{display:flex;align-items:center;gap:10px;text-align:left;width:100%;padding:10px;border:1px solid #5b5775;background:#292945;border-radius:11px}.mission:hover:not(:disabled){background:#3b395f;border-color:var(--gold)}.mission[aria-current="true"]{border-color:var(--gold);background:#403957}.mission:disabled{opacity:.55;cursor:not-allowed}.mission-icon{font-size:1.3rem;width:30px;text-align:center}.mission-copy{flex:1;min-width:0}.mission-copy strong{display:block;font-size:.9rem}.mission-copy small{display:block;color:var(--muted);font-size:.75rem}.status{font: .72rem Arial,sans-serif;color:var(--teal);white-space:nowrap}.side-note{margin-top:13px;color:var(--muted);font-size:.82rem}
+.encounter-head{display:flex;align-items:center;gap:14px}.creature{width:78px;height:78px;flex:0 0 78px;border-radius:18px;display:grid;place-items:center;font-size:2.8rem;background:radial-gradient(circle,#65558b,#292743);border:1px solid #8879a8}.encounter-head h2{margin:0;color:var(--gold);font-size:1.35rem}.encounter-head p{margin:3px 0;color:var(--muted)}
+.combat{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:15px 0 4px;padding:10px 12px;background:#19192f;border:1px solid var(--line);border-radius:12px}.hearts{letter-spacing:.12em;color:var(--red);font-size:1.1rem}.enemy-health{color:var(--muted);font:.83rem Arial,sans-serif}.enemy-track{width:110px;height:7px;display:inline-block;background:#111;border-radius:10px;overflow:hidden;vertical-align:middle;margin-left:6px}.enemy-fill{height:100%;width:100%;background:linear-gradient(90deg,#d47d93,#f0bd83)}
+.rule{height:1px;background:var(--line);margin:17px 0}.q-label{font:bold .72rem Arial,sans-serif;color:var(--teal);letter-spacing:.15em;text-transform:uppercase}.question{font-size:clamp(1.15rem,3vw,1.48rem);margin:8px 0 15px}.code{font:.94rem/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;background:#131426;border:1px solid #55516f;border-radius:10px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0;color:#eadcff}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer{background:#30304f;border:1px solid #77708f;border-radius:11px;text-align:left;padding:12px;min-height:52px}.answer:hover:not(:disabled){background:#414166;border-color:var(--gold)}.answer:disabled{cursor:default;opacity:1}.answer.correct{border-color:var(--teal);background:#21453f}.answer.wrong{border-color:var(--red);background:#4b2c3a}.letter{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:#1a1b30;color:var(--gold);margin-right:8px;font:bold .8rem Arial,sans-serif}
+.feedback{margin-top:15px;padding:14px;border-radius:12px;border:1px solid var(--line);background:#191a30}.feedback.good{border-color:#69bba1}.feedback.bad{border-color:#c87987}.feedback h3{margin:0 0 5px;font-size:1.05rem}.feedback p{margin:5px 0}.why{color:var(--muted)}.actions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}.primary{border:1px solid #ffe0a2;background:linear-gradient(135deg,#d9a64e,#a96d37);color:#21182a;border-radius:11px;padding:11px 17px;font-weight:bold}.primary:hover{filter:brightness(1.08)}.primary:disabled{opacity:.45;cursor:not-allowed}.hint{font-size:.84rem;color:var(--muted)}
+.notes{margin-top:15px;border:1px solid var(--line);border-radius:12px;background:#1a1a30;padding:13px}.notes summary{cursor:pointer;color:var(--violet);font-weight:bold}.notes p{color:var(--muted);margin:8px 0 0}.reward{margin-top:14px;padding:12px;border:1px solid #9a8050;background:#352d3b;border-radius:12px;color:#f5d89d}.reward strong{display:block}.hidden{display:none!important}.bottom{margin-top:16px;text-align:center;color:var(--muted);font-size:.82rem}.final-test{width:100%;margin-top:12px}.toast{margin-top:12px;color:var(--teal);min-height:1.2em;font-size:.85rem}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.mission-list{grid-template-columns:1fr 1fr}.mission{min-height:64px}.answers{grid-template-columns:1fr}.shell{padding:14px 11px 30px}}
+@media(max-width:420px){.mission-list{grid-template-columns:1fr}.creature{width:62px;height:62px;flex-basis:62px}}
+.answer.removed{opacity:.35;text-decoration:line-through}
+#hope:disabled{opacity:.45;cursor:not-allowed}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+ <div class="brand">✦ PYTHONIA <small id="brand-sub">Maagiline Pythoni seiklus</small></div>
+ <div class="toolbar">
+  <button class="tool" id="language" type="button">In English</button>
+  <button class="tool" id="reset" type="button">Lähtesta edenemine</button>
+ </div>
+</header>
+<section class="hero">
+ <div class="eyebrow" id="eyebrow">Õppimise ja maagia maailm</div>
+ <h1 id="main-title">Kadunud koodiruunid</h1>
+ <p id="intro">Avasta kaheksa missiooni, õpi Pythoni saladusi ja alista teadmiste abil maagilised valvurid. Iga vastuse järel saad teada, miks see on õige või vale.</p>
+ <div class="progress-wrap"><span id="progress-label">Omandatud missioone: 0 / 8</span><div class="track" id="progress" role="progressbar" aria-label="Mastered missions" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><div class="fill" id="fill"></div></div></div>
+</section>
+<div class="layout">
+<aside class="panel">
+ <h2 id="map-title">Missioonide kaart</h2>
+ <div class="mission-list" id="mission-list"></div>
+ <button class="secondary final-test" id="final-open" type="button" disabled>Lõpukatse 🔒</button>
+ <div class="side-note" id="map-note">Vali missioon. Kõik missioonid on alati uuesti mängitavad.</div>
+</aside>
+<main class="panel" id="game-panel">
+ <div class="encounter-head">
+  <div class="creature" id="creature" aria-hidden="true">🐉</div>
+  <div><h2 id="enemy-title">Süntaksi-valvur</h2><p id="enemy-desc">Kasuta teadmisi, et tema maagiline kaitse murda.</p></div>
+ </div>
+ <div class="combat">
+  <div><span id="energy-label">Sinu energia</span>: <span class="hearts" id="hearts">♥ ♥ ♥</span></div>
+  <div><span id="hope-label">Lootus</span>: <span class="hearts" id="hope-pips" style="color:var(--gold)">✦</span></div>
+  <div class="enemy-health"><span id="enemy-label">Valvuri kaitse</span> <span class="enemy-track"><span class="enemy-fill" id="enemy-fill" style="display:block"></span></span></div>
+ </div>
+ <div class="rule"></div>
+ <section id="question-area" role="status" aria-live="polite" aria-atomic="true">
+  <div class="q-label" id="question-number">Missioon 1 · Küsimus 1</div>
+  <div class="question" id="question">Laadin esimest ülesannet…</div>
+  <pre class="code hidden" id="code"></pre>
+  <div class="answers" id="answers"></div>
+  <div class="feedback hidden" id="feedback"></div>
+ </section>
+ <details class="notes" id="notes">
+  <summary id="notes-title">📖 Õppimise märkmik</summary>
+  <p id="notes-text">Siia ilmub missiooni lühike meelespea.</p>
+ </details>
+ <div class="reward hidden" id="reward"></div>
+ <div class="actions"><span class="hint" id="hint">Vali vastus, et loitsida.</span><button class="secondary" id="hope" type="button"></button><button class="primary" id="next" type="button" disabled>Järgmine küsimus →</button></div>
+ <div class="toast" id="toast" aria-live="polite"></div>
+</main>
+</div>
+<div class="bottom" id="save-note">Edenemine salvestatakse selles seadmes, kui brauser seda lubab. Punktitabelit ei ole.</div>
+</div>
+<script>
+"use strict";
+const STORAGE_KEY = "mangulabor:quiz-typeanswer-sort:pythonia-v3";
+let memoryFallback = {};
+function saveData(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); }
+  catch (error) { memoryFallback[key] = value; }
+}
+function loadData(key, defaultValue) {
+  try { const raw = localStorage.getItem(key); if (raw !== null) return JSON.parse(raw); }
+  catch (error) { if (Object.prototype.hasOwnProperty.call(memoryFallback,key)) return memoryFallback[key]; }
+  return Object.prototype.hasOwnProperty.call(memoryFallback,key) ? memoryFallback[key] : defaultValue;
+}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+// Sisu: kursuse nädalad 1-6. Tekst kujul "eesti|English"; esimene vastusevariant on õige (kuvamisel segatakse).
+const L=s=>{const p=s.split("|");return{et:p[0],en:p.length>1?p[1]:p[0]};};
+const Q=(q,code,opts,why,ex)=>{const w=L(why),qq=L(q),o=opts.map(L);return{et:qq.et,en:qq.en,code,opts:o.map(x=>[x.et,"",x.en,""]),correct:o[0].et,whyEt:w.et,whyEn:w.en,ex:ex||""};};
+const M=(id,icon,enemy,topic,reward,story,note,qs)=>({id,icon,enemy:L(enemy),topic:L(topic),reward:L(reward),story:L(story),note:L(note),questions:qs});
+const missions=[
+M("m1","🌫️","Uduvaht|Mist Warden","Algoritm ja vead|Algorithms and errors","Algaja kompass|Compass of Beginnings",
+"Udusel soo serval ärkab Uduvaht. Tema loits peidab, kus algoritm lõpeb ja viga algab.|On the edge of the misty marsh the Mist Warden awakens. Its spell hides where an algorithm ends and a bug begins.",
+"Probleem → algoritm → programm. Vead: süntaksiviga (õigekiri), täitmisaegne viga ehk erind ja loogikaviga.|Problem → algorithm → program. Errors: syntax error, runtime error (exception) and logic error.",[
+Q("Mis on algoritm?|What is an algorithm?","",["Samm-sammuline tegevusjuhis probleemi lahendamiseks|A step-by-step procedure for solving a problem","Programmeerimiskeeles kirjutatud valmis programm|A finished program written in a programming language","Veateade, mis tekib programmi töö ajal|An error message that appears while a program runs","Nimega väärtus arvuti mälus|A named value in computer memory"],"Algoritm on samm-sammuline juhis, mille võib kirjutada sõnadega või vooskeemina. Kui kirjutad selle Pythonis, saad programmi. Allpool on pindala algoritm Pythonis.|An algorithm is a step-by-step procedure that can be written in words or as a flowchart. Written in Python it becomes a program. Below is the area algorithm in Python.","length = float(input())\nwidth = float(input())\narea = length * width\nprint(area)"),
+Q("Milline viga tekib, kui programm käivitub, kuid jagab nulliga?|Which error occurs when a program starts but divides by zero?","",["Täitmisaegne viga ehk erind, mis peatab programmi|Runtime error (exception) that stops the program","Süntaksiviga, sest kood on valesti kirjutatud|Syntax error, because the code is written incorrectly","Loogikaviga, sest tulemus on vale|Logic error, because the result is wrong","Viga ei teki|No error occurs"],"Kood on korrektne, seega Python käivitab selle. Viga tekib alles jagamise hetkel ja Python teatab erindi ZeroDivisionError.|The code is valid, so Python runs it. The error appears only at the moment of division and Python raises a ZeroDivisionError.","print('start')\nprint(10 / 0)\n# start\n# ZeroDivisionError: division by zero"),
+Q("Milline viga on see kood?|What kind of error is this code?","print('Tere'",["Süntaksiviga: sulg on sulgemata, Python ei saa koodi lugeda|Syntax error: the bracket is not closed, so Python cannot read the code","Täitmisaegne viga: print ei tööta liiga lühikese tekstiga|Runtime error: print does not work with such a short text","Loogikaviga: programm prindib vale teksti|Logic error: the program prints the wrong text","Viga ei ole|There is no error"],"Süntaksivea märkab Python juba enne käivitamist, sest kood ei järgi keele reegleid. Programm ei hakka üldse tööle.|Python notices a syntax error before running, because the code breaks the language rules. The program never starts.","print('Tere'\n# SyntaxError: '(' was never closed\n\nprint('Tere')   # correct"),
+Q("Programm arvutab ristküliku pindala valemiga a + b a * b asemel. Milline viga see on?|A program computes a rectangle's area as a + b instead of a * b. What kind of error is it?","",["Loogikaviga: programm töötab, kuid annab vale tulemuse|Logic error: the program runs but gives a wrong result","Süntaksiviga: valem on valesti kirjutatud|Syntax error: the formula is written incorrectly","Täitmisaegne viga: Python peatab programmi|Runtime error: Python stops the program","Andmetüübi viga: arvud on valet tüüpi|Type error: the numbers are of the wrong type"],"Python ei näe viga, sest a + b on korrektne avaldis. Vea leiad ainult siis, kui võrdled tulemust oodatuga ehk testid.|Python sees no problem because a + b is a valid expression. You find the error only by comparing the result with what you expect, i.e. by testing.","a = 4\nb = 3\nprint(a + b)   # 7, wrong\nprint(a * b)   # 12, correct")]),
+M("m2","🗝️","Muutujate kobold|Variable Kobold","Muutujad, sisend ja tehted|Variables, input and operators","Muutuja-võti|Variable Key",
+"Võtmehoidja koobas on täis nimesid. Muutujate kobold varastab väärtusi, kui eksid tehetes.|The keeper's cave is full of names. The Variable Kobold steals values if you misjudge an operation.",
+"input() annab alati teksti; arvuks teisenda int() või float(). Tehe / annab alati murdarvu. Murdarvus on kümnendmärk punkt.|input() always returns text; convert with int() or float(). The / operator always gives a decimal. Decimals use a point.",[
+Q("Kasutaja sisestab 3 ja 4. Mida prindib kood?|The user enters 3 and 4. What does the code print?","a = input()\nb = input()\nprint(a + b)",["34","7","3 4","Viga|Error"],"input() tagastab alati stringi ja stringide + ühendab tekstid, seega tulemus on '34'. Arvutamiseks teisenda sisend int()-iga.|input() always returns a string and + joins strings, so the result is '34'. Convert the input with int() to calculate.","a = int(input())\nb = int(input())\nprint(a + b)   # 7"),
+Q("Milline rida võimaldab kasutaja sisestatud arvuga arvutada?|Which line lets you calculate with the number the user entered?","",["x = int(input())","x = input()","x = str(input())","x = print(input())"],"int() teisendab sisestatud teksti täisarvuks. Ilma teisenduseta on x tekst ja x + 1 annaks vea.|int() converts the entered text to an integer. Without conversion x is text and x + 1 would raise an error.","x = int(input())\nprint(x + 1)   # 16 when 15 was entered"),
+Q("Mida prindib print(10 / 2)?|What does print(10 / 2) print?","",["5.0","5","2","Viga|Error"],"Tehe / annab Pythonis alati murdarvu (float), isegi kui jagub ilma jäägita. Täisarvuks jagamiseks on //.|The / operator always gives a decimal (float) in Python, even when the division is exact. Use // for whole-number division.","print(10 / 2)    # 5.0\nprint(10 // 2)   # 5\nprint(10 % 3)    # 1"),
+Q("Kuidas kirjutada koodis murdarv veerand?|How do you write the decimal one quarter in code?","",["0.25","0,25","0;25","0:25"],"Pythonis on kümnendmärk punkt. Kirjapilt 0,25 loob hoopis kaks väärtust (0 ja 25), mitte murdarvu.|Python uses a point as the decimal separator. Writing 0,25 creates two values (0 and 25), not a decimal number.","x = 0.25\ny = 0,25\nprint(x)   # 0.25\nprint(y)   # (0, 25)")]),
+M("m3","🦁","Otsuste sfinks|Sphinx of Choices","Tingimuslaused|Conditionals","Tasakaalukivi|Balance Stone",
+"Sillal seisab Otsuste sfinks: üks haru on tõene, teine väär, ja ainult üks tee viib edasi.|On the bridge stands the Sphinx of Choices: one branch is true, the other false, and only one path leads on.",
+"Võrdlused: == != > < >= <=. Loogika: and, or, not. if / elif / else täidab ainult ühe haru.|Comparisons: == != > < >= <=. Logic: and, or, not. if / elif / else runs only one branch.",[
+Q("Milline operaator kontrollib, kas kaks väärtust on võrdsed?|Which operator checks whether two values are equal?","",["==","=","!=","=>"],"== võrdleb ja annab True või False, = omistab väärtuse ja != kontrollib erinevust.|== compares and gives True or False, = assigns a value and != tests inequality.","x = 5\nprint(x == 5)   # True\nprint(x != 5)   # False\nx = 7           # assignment"),
+Q("Mida prindib kood?|What does the code print?","x = 7\nif x > 5:\n    print('A')\nelif x > 3:\n    print('B')\nelse:\n    print('C')",["A","B","C","A ja B|A and B"],"Kui if-tingimus on tõene, täidetakse ainult see haru ja elif-i ei kontrollita enam.|When the if condition is true only that branch runs and the elif is not checked.","x = 4\nif x > 5:\n    print('A')\nelif x > 3:\n    print('B')   # runs for x = 4\nelse:\n    print('C')"),
+Q("Milline tingimus kontrollib, et kolmnurk on võrdkülgne (kõik kolm külge võrdsed)?|Which condition checks that a triangle is equilateral (all three sides equal)?","",["a == b and b == c","a == b or b == c","a != b and b != c","a == b and a != c"],"Võrdkülgsuse jaoks peavad kõik võrdused korraga kehtima, seega kasutame and. Variant a == b and a != c kirjeldab võrdhaarset, mitte võrdkülgset.|Equality of all sides requires every comparison to hold at once, so we use and. a == b and a != c describes an isosceles triangle, not an equilateral one.","a, b, c = 3, 3, 3\nif a == b and b == c:\n    print('equilateral')"),
+Q("Milline tingimus kontrollib, et x on vahemikus 1 kuni 10 (otsad kaasa arvatud)?|Which condition checks that x is between 1 and 10 (ends included)?","",["x >= 1 and x <= 10","x >= 1 or x <= 10","x >= 1 and <= 10","1 <= x and 10 <= x"],"and nõuab, et mõlemad võrdlused on tõesed. or oleks iga arvu korral tõene, sest iga arv on kas >= 1 või <= 10. Teine võrdlus peab sisaldama muutujat.|and requires both comparisons to be true. or would be true for every number, because every number is >= 1 or <= 10. Each comparison needs the variable.","x = 12\nprint(x >= 1 and x <= 10)   # False\nprint(x >= 1 or x <= 10)    # True")]),
+M("m4","🕷️","Stringiämblik|String Spider","Tekstid ja indeksid|Strings and indexes","Hõbedane sulepea|Silver Quill",
+"Raamatukogus punub Stringiämblik tekstist võrku. Iga täht on indeksiga sõlm.|In the library the String Spider weaves a web out of text. Every letter is a knot with an index.",
+"Indeks algab nullist; lõige s[1:3] annab märgid 1 ja 2. find() tagastab -1, kui ei leia. ord() annab koodi, chr() märgi.|Indexing starts at zero; s[1:3] gives characters 1 and 2. find() returns -1 if nothing is found. ord() gives the code, chr() the character.",[
+Q("Mida prindib kood?|What does the code print?","ik = '39105174211'\nprint(ik[0])",["3","9","1","39"],"Indeksid algavad nullist, seega ik[0] on esimene märk. Viimase märgi saab indeksiga -1.|Indexes start at zero, so ik[0] is the first character. The last character is index -1.","ik = '39105174211'\nprint(ik[0])    # 3\nprint(ik[-1])   # 1"),
+Q("Mida prindib kood?|What does the code print?","ik = '39105174211'\nprint(ik[1:3])",["91","39","910","105"],"Lõige [1:3] algab indeksist 1 ja lõpeb enne indeksit 3, seega võetakse märgid indeksitel 1 ja 2.|The slice [1:3] starts at index 1 and stops before index 3, so it takes the characters at indexes 1 and 2.","ik = '39105174211'\nprint(ik[1:3])   # 91\nprint(ik[1:5])   # 9105\nprint(ik[:3])    # 391"),
+Q("Millise funktsiooniga leiad märgi 'a' ASCII-koodi (näiteks Caesari salakirja jaoks)?|Which function finds the ASCII code of the character 'a' (e.g. for a Caesar cipher)?","",["ord()","chr()","int()","str()"],"ord() annab märgi koodi ja chr() teeb vastupidi: koodist märgi. Nihutades koodi saad nihutatud tähe.|ord() gives the character's code and chr() does the opposite: character from code. Shifting the code gives a shifted letter.","print(ord('a'))        # 97\nprint(chr(97))         # a\nprint(chr(ord('a') + 4))   # e"),
+Q("Mida tagastab 'kala'.find('x'), kui märki x tekstis ei ole?|What does 'kala'.find('x') return when x is not in the text?","",["-1","0","None","Põhjustab erindi|It raises an exception"],"find() tagastab -1, kui otsitavat ei leita. Tulemus 0 tähendaks, et otsitav algab esimesest positsioonist.|find() returns -1 when nothing is found. A result of 0 would mean the match starts at the first position.","print('kala'.find('k'))   # 0\nprint('kala'.find('a'))   # 1\nprint('kala'.find('x'))   # -1")]),
+M("m5","🐍","Tsükliuss|Loop Serpent","Tsüklid ja juhuslikud arvud|Loops and random numbers","Lõputu sõlme amulett|Loop Knot Amulet",
+"Tsükliuss hammustab omaenda saba ja kordab end lõputult, kuni õige tingimus ta peatab.|The Loop Serpent bites its own tail and repeats itself endlessly until the right condition stops it.",
+"for kordab määratud arv kordi, while kordab seni, kuni tingimus on tõene. Loendur: loendur += 1. Summa: summa += arv. random.randint(a, b) sisaldab mõlemat otsa.|for repeats a set number of times, while repeats as long as its condition is true. Counter: count += 1. Sum: total += n. random.randint(a, b) includes both ends.",[
+Q("Mitu korda tsükkel töötab?|How many times does the loop run?","for i in range(1, 5):\n    print(i)",["4","5","3","1"],"range(1, 5) annab väärtused 1, 2, 3 ja 4. Lõppväärtus 5 jäetakse välja.|range(1, 5) gives 1, 2, 3 and 4. The stop value 5 is excluded.","for i in range(1, 5):\n    print(i)   # 1 2 3 4\n\nfor i in range(3):\n    print(i)   # 0 1 2"),
+Q("Mida prindib kood?|What does the code print?","total = 0\nfor i in range(1, 5):\n    total += i\nprint(total)",["10","4","15","24"],"Summa algab nullist ja igal korral liidetakse i: 1 + 2 + 3 + 4 = 10.|The sum starts at zero and i is added each time: 1 + 2 + 3 + 4 = 10.","count = 0\nfor i in range(1, 5):\n    count += 1   # counting\nprint(count)     # 4"),
+Q("Mida annab random.randint(1, 10)?|What does random.randint(1, 10) give?","",["Täisarvu 1 kuni 10, otsad kaasa arvatud|An integer 1 to 10, both ends included","Täisarvu 1 kuni 9, lõppu ei arvata|An integer 1 to 9, the end is not included","Murdarvu 0 kuni 1, täisarve ei anna|A decimal from 0 up to 1, never integers","Alati ainult 1 või 10, ei midagi vahepealset|Always only 1 or 10, nothing in between"],"randint() sisaldab mõlemat otspunkti. Murdarvu 0 <= x < 1 annab random.random().|randint() includes both endpoints. A decimal 0 <= x < 1 comes from random.random().","import random\nn = random.randint(1, 10)\nprint(n)   # e.g. 7\nprint(random.random())   # e.g. 0.42"),
+Q("Mis juhtub selle koodiga?|What happens with this code?","n = 0\nwhile n < 3:\n    print(n)",["Tsükkel ei lõpe, sest n ei muutu|The loop never ends because n never changes","Prindib 0, 1, 2 ja lõpetab|Prints 0, 1, 2 and stops","Prindib ainult 0 ja lõpetab|Prints only 0 and stops","Python annab süntaksivea|Python raises a syntax error"],"Tsükli keha peab muutma tingimuses kasutatavat muutujat, muidu tingimus jääb alati tõeseks. Siin puudub n += 1.|The loop body must change the variable used in the condition, otherwise the condition stays true forever. Here n += 1 is missing.","n = 0\nwhile n < 3:\n    print(n)\n    n += 1   # prints 0 1 2 and stops")]),
+M("m6","🪄","Funktsioonide nõid|Function Sorceress","Funktsioonid|Functions","Funktsiooni võlukepp|Function Wand",
+"Torni tippu on nõid kogunud loitse: sisse argumendid, välja tulemus.|At the top of the tower the sorceress keeps her spells: arguments in, a result out.",
+"def alustab funktsiooni. Argumendid on sisend, return annab tulemuse tagasi. Funktsiooni muutujad on lokaalsed ja funktsioon ei kasuta otse peaprogrammi muutujaid.|def starts a function. Arguments are the input, return gives the result back. A function's variables are local and it does not use main-program variables directly.",[
+Q("Mida prindib kood?|What does the code print?","def square(x):\n    return x * x\n\nprint(square(5))",["25","10","None","square(5)"],"Funktsioon korrutab arvu iseendaga ja return annab tulemuse 25 tagasi, mille print kuvab. Ilma return-ita oleks tulemus None.|The function multiplies the number by itself and return gives back 25, which print displays. Without return the result would be None.","def square(x):\n    return x * x\n\nresult = square(5)\nprint(result)   # 25"),
+Q("Mida teeb return funktsioonis?|What does return do in a function?","",["Annab tulemuse kutsujale ja lõpetab funktsiooni|Gives the result to the caller and ends the function","Prindib väärtuse ekraanile ja jätkab tööd|Prints the value on the screen and carries on","Salvestab väärtuse faili|Saves the value to a file","Käivitab funktsiooni uuesti|Runs the function again"],"return saadab väärtuse sinna, kust funktsiooni kutsuti, ja funktsioon lõpeb. Ekraanile kuvab väärtuse print().|return sends a value back to where the function was called and the function ends. Showing it on screen is the job of print().","def add(a, b):\n    return a + b\n    print('never runs')\n\nx = add(2, 3)\nprint(x)   # 5"),
+Q("Miks ei tohiks funktsioon kasutada otse peaprogrammi muutujaid?|Why should a function not use main-program variables directly?","",["Funktsioon töötab ka teise programmi kopeerituna, kui vajalik tuleb argumentidena|The function also works when copied into another program, because inputs arrive as arguments","Python keelab funktsioonis väljaspool defineeritud väärtuse lugemise|Python forbids reading values defined outside inside a function","Funktsioon rikuks alati peaprogrammi muutujate väärtused|The function would always corrupt the main program's variables","Ilma peaprogrammi muutujateta jookseks funktsioon aeglasemalt|Without main-program variables the function would run more slowly"],"Hea funktsioon saab kõik vajaliku argumentidena ja annab tulemuse return-iga. Siis saab ta kopeerida teise faili ilma muudatusteta.|A good function gets everything it needs as arguments and gives the result with return. Then it can be copied to another file without changes.","def area(radius):\n    return 3.14 * radius * radius\n\nprint(area(2))   # 12.56\nprint(area(10))  # 314.0"),
+Q("Mida prindib kood?|What does the code print?","def f(a):\n    a = a + 1\n    return a\n\nx = 3\ny = f(x)\nprint(x, y)",["3 4","4 4","3 3","4 3"],"Muutuja a on funktsiooni lokaalne. Funktsioon tagastab uue väärtuse 4, kuid peaprogrammi x jääb 3-ks.|The variable a is local to the function. The function returns the new value 4, but x in the main program stays 3.","def f(a):\n    a = a + 1\n    return a\n\nx = 3\nx = f(x)   # now x is 4\nprint(x)")]),
+M("m7","🗿","Listide golem|List Golem","Listid, otsing ja sorteerimine|Lists, searching and sorting","Hõbedane korv|Silver Satchel",
+"Listide golem on ehitatud järjestatud kividest. Et teda murda, pead oskama otsida ja sorteerida.|The List Golem is built from ordered stones. To break it you must know how to search and sort.",
+"Listi indeks algab nullist. Jadaotsing käib elemendid järjest läbi, kahendotsing nõuab sorteeritud listi. Mullimeetod vahetab kõrvuti elemente, valikmeetod leiab väikseima.|List indexes start at zero. Sequential search checks items in turn, binary search needs a sorted list. Bubble sort swaps neighbours, selection sort finds the smallest.",[
+Q("Mida prindib kood?|What does the code print?","heights = [175, 173, 169]\nprint(heights[1])",["173","175","169","1"],"Indeks 0 on esimene element, seega indeks 1 on teine element, 173.|Index 0 is the first item, so index 1 is the second item, 173.","heights = [175, 173, 169]\nprint(heights[0])    # 175\nprint(heights[1])    # 173\nprint(heights[-1])   # 169\nprint(len(heights))  # 3"),
+Q("Millal saab kasutada kahendotsingut?|When can binary search be used?","",["Kui list on sorteeritud: keskmine element näitab suunda|When the list is sorted: the middle item shows the direction","Kui list sisaldab ainult arve, järjekord pole oluline|When the list holds only numbers, order does not matter","Kui list on lühem kui 10 elementi, ükskõik mis järjekorras|When the list has fewer than 10 items, in any order","Kui otsitav on listi esimene element|When the target is the first item"],"Kahendotsing poolitab vahemikku keskmise elemendi põhjal. See töötab ainult siis, kui andmed on järjestatud.|Binary search halves the range using the middle item. It works only when the data is in order.","data = [2, 5, 8, 11, 15]\nlow, high = 0, len(data) - 1\nmid = (low + high) // 2\nprint(data[mid])   # 8"),
+Q("Mida teeb mullimeetodi (bubble sort) üks läbimine?|What does one pass of bubble sort do?","",["Võrdleb kõrvuti elemente ja vahetab need, kui nad on valesti|Compares neighbouring items and swaps them if out of order","Leiab väikseima elemendi ja paneb esimesele kohale (valikmeetod)|Finds the smallest item and puts it first (selection sort)","Poolitab listi ja otsib keskelt|Halves the list and searches in the middle","Kustutab korduvad elemendid|Deletes duplicate items"],"Pärast esimest läbimist on suurim element listi lõpus. Kui läbimisel vahetusi ei toimu, on list sorteeritud.|After the first pass the largest item is at the end. If a pass makes no swaps, the list is sorted.","a = [3, 1, 2]\nfor i in range(len(a) - 1):\n    if a[i] > a[i + 1]:\n        a[i], a[i + 1] = a[i + 1], a[i]\nprint(a)   # [1, 2, 3]"),
+Q("Milline kood vahetab muutujate a ja b väärtused õigesti?|Which code swaps the values of a and b correctly?","",["temp = a; a = b; b = temp","a = b; b = a","b = a; a = b","a = a + b; b = a"],"Kui kirjutad kohe a = b, läheb a algväärtus kaotsi. Seepärast hoiad selle enne abimuutujas. Pythonis on lühem viis a, b = b, a.|If you write a = b straight away, the original value of a is lost. That is why you save it in a helper variable first. Python also has the shorter a, b = b, a.","a = 5\nb = 8\ntemp = a\na = b\nb = temp\nprint(a, b)   # 8 5\n\na, b = b, a   # swaps again")]),
+M("m8","🐉","Failide draakon|File Dragon","Failid|Files","Arhiivi võti|Archive Key",
+"Arhiivi sügavustes magab Failide draakon. Ava rull, loe read ja sulge väravad.|Deep in the archive sleeps the File Dragon. Open the scroll, read the lines and close the gates.",
+"open(nimi, 'r') loeb, 'w' kirjutab ja kustutab vana sisu, 'a' lisab lõppu. with open(...) as f sulgeb faili ise. Failist loetud andmed on stringid.|open(name, 'r') reads, 'w' writes and erases old content, 'a' appends. with open(...) as f closes the file itself. Data read from a file are strings.",[
+Q("Mida annab f.readline() failist lugemisel?|What does f.readline() give when reading a file?","",["Ühe rea stringina koos reavahetusega|One line as a string including the newline","Kogu faili sisu listina, üks rida elemendi kohta|The whole file as a list, one line per item","Ühe arvu, kui rida sisaldab numbrit|A number, if the line contains digits","Faili nime, mille kaudu fail avati|The file name that was used to open it"],"Failist loetud andmed on alati stringid. Arvuks tuleb need teisendada, näiteks n = int(f.readline()).|Data read from a file are always strings. Convert them to numbers, e.g. n = int(f.readline()).","with open('pal.sis') as f:\n    n = int(f.readline())\n    text = f.readline()\n    print(n, text)"),
+Q("Mis juhtub, kui avad olemasoleva faili režiimiga 'w'?|What happens when you open an existing file with mode 'w'?","",["Faili senine sisu kustutatakse enne kirjutamist|The existing content is erased before writing","Uued read lisatakse faili lõppu|New lines are added at the end of the file","Fail avatakse ainult lugemiseks|The file is opened for reading only","Python annab vea, kui fail on juba olemas|Python raises an error if the file already exists"],"Režiim 'w' alustab tühja failiga. Lisamiseks kasuta 'a'. Seetõttu ei tohi õigete vastuste faile kogemata üle kirjutada.|Mode 'w' starts with an empty file. Use 'a' to append. That is why you must not accidentally overwrite files with correct answers.","with open('answer.val', 'w') as f:\n    f.write('YES\\n')   # old content is gone\n\nwith open('answer.val', 'a') as f:\n    f.write('NO\\n')    # added to the end"),
+Q("Miks kasutada with open(...) as f?|Why use with open(...) as f?","",["Fail suletakse ploki lõpus automaatselt, ka vea korral|The file is closed automatically at the end of the block, even after an error","Faili sisu loetakse kiiremini kui tavalise open() puhul|The content is read faster than with a plain open()","Fail sorteeritakse enne lugemist|The file is sorted before reading","Faili nime ei pea siis eraldi andma|The file name does not have to be given"],"with sulgeb faili ise, seega fail ei jää lahtiseks, kui programm lõpetab või plokis tekib viga.|with closes the file itself, so it is not left open when the program ends or an error occurs in the block.","with open('data.txt') as f:\n    lines = f.readlines()\nprint(f.closed)   # True"),
+Q("Kuidas leida pikkuselt kolmanda õpilase pikkus ilma sorteerimata?|How do you find the third-tallest student's height without sorting?","",["Muuda maksimumi leidmist: jälgi kolme suurimat väärtust|Adapt the maximum search: track the three largest values","Kasuta kahendotsingut, mis leiab kolmanda otse|Use binary search, which finds the third one directly","Võta listi kolmas element, indeks 2|Take the third list item, index 2","Korruta kolm esimest pikkust kokku|Multiply the first three heights"],"Maksimumi leidmise algoritmi saab laiendada: hoia meeles kolm suurimat ja uuenda neid, kui tuleb suurem väärtus. Korduvad pikkused loevad eraldi, nagu ülesandes.|The maximum algorithm can be extended: remember the three largest values and update them when a bigger one appears. Repeated heights count separately, as in the task.","top = [0, 0, 0]\nfor h in [175, 173, 169, 173, 171]:\n    if h > top[0]:\n        top = [h, top[0], top[1]]\n    elif h > top[1]:\n        top = [top[0], h, top[1]]\n    elif h > top[2]:\n        top[2] = h\nprint(top[2])   # 173")])
+];
+const N=missions.length;
+const WX={
+m1:[["Programm on keeles kirjutatud algoritm; algoritm ise on juhis.|A program is an algorithm written in a language; the algorithm is the procedure.","Veateade ei ole lahendamise juhis.|An error message is not a procedure for solving something.","Nimega väärtus on muutuja, mitte algoritm.|A named value is a variable, not an algorithm."],
+["Kood on kirjutatud korrektselt, viga tekib alles töö ajal.|The code is written correctly; the error appears only while running.","Python ei anna siin vale tulemust, vaid peatab programmi erindiga.|Python does not give a wrong result here; it stops with an exception.","Nulliga jagamine ei anna Pythonis 0, vaid erindi.|Dividing by zero gives an exception in Python, not 0."],
+["Programm ei jõua tööle, seega täitmisviga ei saa tekkida.|The program never starts, so a runtime error cannot occur.","Tekst on õige; probleem on koodi kirjapildis.|The text is fine; the problem is how the code is written.","Python ei paranda koodi ise, vaid teatab veast.|Python does not fix code itself; it reports an error."],
+["a + b on korrektselt kirjutatud avaldis.|a + b is a correctly written expression.","Programm töötab lõpuni ja Python ei peata seda.|The program runs to the end and Python does not stop it.","Arvud on õiget tüüpi; vale on valem.|The numbers have the right type; the formula is wrong."]],
+m2:[["7 saaksid, kui sisend oleks int()-iga arvuks teisendatud.|You would get 7 only if the input were converted with int().","+ ei lisa tühikut; stringid liimitakse otse kokku.|+ does not add a space; strings are joined directly.","Kood on korrektne: stringe võib +-ga ühendada.|The code is valid: strings can be joined with +."],
+["See jätab x tekstiks, seega x + 1 annaks vea.|This leaves x as text, so x + 1 would raise an error.","str() teeb tekstiks, mitte arvuks.|str() makes text, not a number.","print() tagastab None, mitte sisestatud väärtust.|print() returns None, not the entered value."],
+["/ annab alati murdarvu, seega 5.0, mitte 5.|/ always gives a decimal, so 5.0 rather than 5.","Jagad 10 kahega, tulemus on 5.0, mitte 2.|You divide 10 by 2; the result is 5.0, not 2.","10 / 2 on lubatud tehe ega anna viga.|10 / 2 is a valid operation and raises no error."],
+["Koma teeb kahest arvust ennikut (0, 25).|A comma makes a tuple of two numbers (0, 25).","Semikoolon eraldab lauseid, see pole kümnendmärk.|A semicolon separates statements; it is not a decimal mark.","Koolon algab Pythonis ploki, see pole arvu osa.|A colon starts a block in Python; it is not part of a number."]],
+m3:[["= omistab väärtuse, ei võrdle.|= assigns a value; it does not compare.","!= kontrollib erinevust, mitte võrdsust.|!= tests inequality, not equality.","=> ei ole Pythonis operaator.|=> is not an operator in Python."],
+["elif kontrollitakse ainult siis, kui if oli väär; siin oli if tõene.|elif is checked only when the if was false; here the if was true.","else töötab ainult siis, kui kõik eelnevad tingimused olid väärad.|else runs only when all earlier conditions were false.","Täidetakse ainult üks haru, mitte mitu.|Only one branch runs, never several."],
+["or on tõene juba siis, kui kaks külge on võrdsed.|or is true as soon as just two sides are equal.","See kontrollib, et kõik küljed on erinevad.|That checks that all sides are different.","See on võrdhaarse kolmnurga tingimus.|That is the condition for an isosceles triangle."],
+["or on iga arvu korral tõene.|or is true for every number.","Teine võrdlus vajab muutujat: x <= 10.|The second comparison needs the variable: x <= 10.","10 <= x tähendab, et x on vähemalt 10, mitte kuni 10.|10 <= x means x is at least 10, not at most 10."]],
+m4:[["Indeks 0 on esimene märk, indeks 1 oleks teine.|Index 0 is the first character; index 1 would be the second.","1 on viimane märk (indeks -1), mitte esimene.|1 is the last character (index -1), not the first.","Indeks annab ühe märgi, mitte kahte.|An index gives one character, not two."],
+["39 oleks lõige [0:2]; siin algab lõige indeksist 1.|39 would be the slice [0:2]; this slice starts at index 1.","Lõpuindeks 3 jäetakse välja, seega tuleb kaks märki, mitte kolm.|The end index 3 is excluded, so two characters come out, not three.","105 algaks indeksist 2 ja võtaks kolm märki.|105 would start at index 2 and take three characters."],
+["chr() teeb vastupidi: koodist märgi.|chr() does the opposite: a character from a code.","int() teisendab arvuks, märgi koodi ei anna.|int() converts to a number; it does not give a character code.","str() teeb tekstiks, koodi ei anna.|str() makes text; it gives no code."],
+["0 tähendaks, et märk on esimesel kohal.|0 would mean the character is in the first position.","find() ei tagasta None, vaid -1.|find() does not return None; it returns -1.","find() ei põhjusta viga; index() põhjustaks.|find() raises no error; index() would."]],
+m5:[["5 on lõppväärtus ja seda ei kaasata.|5 is the stop value and is not included.","range(1, 5) annab neli arvu, mitte kolme.|range(1, 5) gives four numbers, not three.","1 on algusväärtus, mitte kordade arv.|1 is the start value, not the number of repetitions."],
+["4 oleks korduste arv; siin liidetakse arvud.|4 would be the number of repetitions; here the numbers are added.","15 sisaldaks ka arvu 5, aga range(1, 5) seda ei anna.|15 would include 5, but range(1, 5) does not give it.","24 oleks korrutis 1·2·3·4; siin liidetakse.|24 would be the product 1·2·3·4; here we add."],
+["randint võtab lõpu kaasa, seega on ka 10 võimalik.|randint includes the end, so 10 is possible too.","Murdarvu 0 kuni 1 annab random.random().|random.random() gives a decimal from 0 to 1.","Tulemus on juhuslik, mitte alati sama.|The result is random, not always the same."],
+["n ei suurene kunagi, seega 1 ja 2 ei jõua kätte.|n never increases, so 1 and 2 are never reached.","Tingimus jääb tõeseks, seega prinditakse 0 lõputult.|The condition stays true, so 0 is printed forever.","Süntaks on korrektne; viga on loogikas.|The syntax is correct; the problem is in the logic."]],
+m6:[["10 oleks 5 + 5; siin korrutatakse 5 · 5.|10 would be 5 + 5; here 5 · 5 is computed.","None tuleks ilma return-ita; siin return on.|None would appear without return; here there is one.","print näitab tulemust, mitte väljakutse teksti.|print shows the result, not the call text."],
+["Ekraanile kuvab print(); return lõpetab funktsiooni.|print() shows output; return ends the function.","return ei salvesta faili.|return does not save to a file.","return annab väärtuse tagasi, ei käivita uuesti.|return gives a value back; it does not run it again."],
+["Python lubab lugeda, aga see teeb funktsiooni peaprogrammist sõltuvaks.|Python allows reading, but it makes the function depend on the main program.","Funktsioon ei riku muutujaid, kui ta neid ei muuda.|A function does not corrupt variables unless it changes them.","Põhjus ei ole kiirus, vaid korduvkasutatavus.|The reason is not speed but reusability."],
+["x jääb 3, sest funktsioon muutis ainult oma a-d.|x stays 3 because the function changed only its own a.","y saab f(x) tulemuse 4, mitte 3.|y gets the result of f(x), which is 4, not 3.","Prinditakse x, y ehk 3 ja 4.|The printed order is x, y: 3 and 4."]],
+m7:[["175 on indeks 0; indeks 1 on teine element.|175 is index 0; index 1 is the second item.","169 on indeks 2 (või -1).|169 is index 2 (or -1).","1 on indeks ise, mitte listi väärtus.|1 is the index itself, not a value in the list."],
+["Järjekord on kahendotsingu jaoks hädavajalik.|Order is essential for binary search.","Listi pikkus ei määra, kas järjekord on korras.|List length does not decide whether it is in order.","Esimese elemendi leiab jadaotsinguga.|The first item is found with sequential search."],
+["See kirjeldab valikmeetodit, mitte mullimeetodit.|That describes selection sort, not bubble sort.","Poolitamine kuulub kahendotsingu juurde.|Halving belongs to binary search.","Sorteerimine ei kustuta elemente, vaid vahetab neid.|Sorting does not delete items; it swaps them."],
+["Pärast a = b on algne a kadunud ja b saab sama väärtuse.|After a = b the original a is lost and b gets the same value.","Pärast b = a on algne b kadunud, mõlemad on võrdsed.|After b = a the original b is lost; both are equal.","Siin ei saa b algset a väärtust tagasi.|Here b does not get the original value of a back."]],
+m8:[["Kogu faili listina annab readlines().|readlines() gives the whole file as a list.","Loetud rida on string, arvuks tuleb see teisendada.|A line read is a string; convert it to get a number.","Faili nimi on open() argument, mitte readline() tulemus.|The file name is an argument of open(), not what readline() returns."],
+["Lisamine on režiim 'a', mitte 'w'.|Appending is mode 'a', not 'w'.","Lugemiseks kasutatakse 'r'.|Reading uses 'r'.","Python ei küsi: olemasolev fail kirjutatakse üle.|Python does not ask: an existing file is overwritten."],
+["with ei muuda lugemist kiiremaks.|with does not make reading faster.","with ei sorteeri midagi.|with sorts nothing.","Faili nimi tuleb ikka anda.|The file name must still be given."],
+["Kahendotsing nõuab sorteeritud andmeid ja otsib väärtust, mitte järjekohta.|Binary search needs sorted data and looks for a value, not a rank.","Listi kolmas element ei ole kolmas suurim.|The third item in the list is not the third largest.","Korrutamine ei leia järjekohta.|Multiplying finds no rank."]]
+};
+missions.forEach(m=>m.questions.forEach((q,i)=>{q.opts.slice(1).forEach((o,k)=>{const t=L(WX[m.id][i][k]);o[1]=t.et;o[3]=t.en;});}));
+
+
+
+const tr={
+et:{brand:"Maagiline Pythoni seiklus",eyebrow:"Õppimise ja maagia maailm",title:"Kadunud koodiruunid",intro:"Avasta kaheksa missiooni, õpi Pythoni saladusi ja alista teadmiste abil maagilised valvurid. Iga vastuse järel saad teada, miks see on õige või vale.",map:"Missioonide kaart",mastered:"Omandatud missioone",mission:"Missioon",question:"Küsimus",energy:"Sinu energia",enemy:"Vaenlase kaitse",choose:"Vali vastus, et loitsida.",next:"Järgmine küsimus →",finish:"Lõpeta missioon",correct:"Õige! Tõrjusid vaenlase rünnaku tagasi.",wrong:"Vale vastus! Vaenlase rünnak tabas sind, kuid saad selgitusest õppida.",why:"Selgitus:",right:"Õige vastus:",notes:"📖 Õppimise märkmik",locked:"Lukus",open:"Ava missioon",done:"✓ Omandatud",again:"Proovi uuesti",retry:"Missioon läbitud! Võid seda alati uuesti mängida.",notyet:"Missioon on läbitud, kuid veel mitte omandatud: omandamiseks tuleb vastata õigesti kõigile küsimustele. Proovi uuesti!",score:"Õigeid vastuseid",whyNot:"Miks see vastus ei sobi:",revise:"Parandusring",startRevise:"Alusta parandusringi →",hope:"Lootus",useHope:"✦ Kasuta Lootust: eemalda üks vale vastus",reviseIntro:"Parandusring: proovi eksinud küsimused uuesti. Ka siin murrad vaenlase kaitset, kuid vale vastus võtab energiat.",reward:"Missiooni preemia",mapnote:"Vali ükskõik milline missioon. Kõik missioonid on alati uuesti mängitavad.",save:"Edenemine salvestatakse selles seadmes, kui brauser seda lubab. Punktitabelit ei ole.",reset:"Lähtesta edenemine",confirm:"Vajuta uuesti, et edenemine lähtestada",resetdone:"Edenemine lähtestatud.",final:"Lõpukatse",finalLocked:"Lõpukatse 🔒",finalReady:"Ava lõpukatse ✨",finalTitle:"Pythoni Peamaag: viimane proovikivi",finalIntro:"Vasta viiele küsimusele, mis kordavad kaheksa missiooni teemasid.",finalDone:"Lõpukatse tehtud! Kõik teadmised on sinu käsutuses.",back:"Tagasi missioonide juurde",masteredTag:"Missioon omandatud",energyLost:"Vaenlase rünnak tabas sind: kaotasid ühe energiaühiku.",energyGain:"Rünnak tõrjutud! Vaenlane kaotas ühe kaitsekihi.",emptyEnergy:"Energia sai otsa, kuid saad siiski ülesannet jätkata. Õppimine on tähtsam kui kaotus.",start:"Alusta missiooni",end:"Missioon lõpetatud",qend:"Kõik selle missiooni küsimused on tehtud.",hint:"Vasta küsimusele, seejärel loe selgitust.",err:"Midagi läks valesti. Värskenda lehte ja proovi uuesti."},
+en:{brand:"A magical Python adventure",eyebrow:"A world of learning and magic",title:"The Lost Code Runes",intro:"Explore eight missions, learn Python secrets, and defeat magical guardians with knowledge. After every answer, discover why it is right or wrong.",map:"Mission map",mastered:"Missions mastered",mission:"Mission",question:"Question",energy:"Your energy",enemy:"Enemy shield",choose:"Choose an answer to cast your spell.",next:"Next question →",finish:"Finish mission",correct:"Correct! You deflected the enemy’s attack.",wrong:"Incorrect! The enemy’s attack hit you, but the explanation will help you learn.",why:"Explanation:",right:"Correct answer:",notes:"📖 Learning notebook",locked:"Locked",open:"Open mission",done:"✓ Mastered",again:"Try again",retry:"Mission complete! You can replay it whenever you like.",notyet:"Mission finished, but not mastered yet: you must answer every question correctly to master it. Try again!",score:"Correct answers",whyNot:"Why that answer does not fit:",revise:"Revision round",startRevise:"Start revision round →",hope:"Hope",useHope:"✦ Spend Hope: remove one wrong answer",reviseIntro:"Revision round: retry the questions you missed. You can still break the enemy’s shield here, but a wrong answer costs energy.",reward:"Mission reward",mapnote:"Choose any mission. All missions can always be replayed.",save:"Progress is saved on this device when browser storage is available. There is no scoreboard.",reset:"Reset progress",confirm:"Press again to reset progress",resetdone:"Progress reset.",final:"Final trial",finalLocked:"Final trial 🔒",finalReady:"Start final trial ✨",finalTitle:"The Python Archmage: the final trial",finalIntro:"Answer five questions reviewing topics from all eight missions.",finalDone:"Final trial complete! These skills are yours to use.",back:"Back to missions",masteredTag:"Mission mastered",energyLost:"The enemy’s attack hit you: you lost one energy unit.",energyGain:"Attack deflected! The enemy lost one shield layer.",emptyEnergy:"Your energy is depleted, but you can still continue. Learning matters more than losing.",start:"Start mission",end:"Mission complete",qend:"You have answered every question in this mission.",hint:"Answer the question, then read the explanation.",err:"Something went wrong. Refresh the page and try again."}
+};
+let lang="et", saved=loadData(STORAGE_KEY,{mastered:[],completed:[]});
+let mastered=new Set((Array.isArray(saved.mastered)?saved.mastered:[]).filter(id=>missions.some(m=>m.id===id)));
+let completed=new Set(Array.isArray(saved.completed)?saved.completed:[]);
+let view="question", lastOk=true, lastValue=null, lastToastKey=null, lastPassed=false, hope=1, revising=false, wrongList=[], revPos=0, removedVals=[];
+let activeMission=0, questionIndex=0, optionsNow=[], answered=false, energy=3, shield=2, mode="mission", finalQuestions=[], finalIndex=0;
+const $=id=>document.getElementById(id), T=key=>tr[lang][key];
+function saveProgress(){saveData(STORAGE_KEY,{mastered:[...mastered],completed:[...completed]});}
+function txt(obj){return obj[lang]||obj.et;}
+function updateProgress(){
+ $("progress-label").textContent=`${T("mastered")}: ${mastered.size} / ${N}`;
+ $("progress").setAttribute("aria-valuemax",String(N));$("progress").setAttribute("aria-valuenow",String(mastered.size));
+ $("fill").style.width=(mastered.size*100/N)+"%";
+ $("final-open").disabled=mastered.size<N;
+ $("final-open").textContent=mastered.size>=N?T("finalReady"):T("finalLocked");
+}
+function renderMap(){
+ const list=$("mission-list");list.innerHTML="";
+ missions.forEach((m,i)=>{
+  const b=document.createElement("button");b.type="button";b.className="mission";
+  b.setAttribute("aria-current",mode==="mission"&&activeMission===i?"true":"false");
+  const icon=document.createElement("span");icon.className="mission-icon";icon.textContent=m.icon;
+  const copy=document.createElement("span");copy.className="mission-copy";
+  const strong=document.createElement("strong");strong.textContent=`${T("mission")} ${i+1}: ${txt(m.topic)}`;
+  const small=document.createElement("small");small.textContent=mastered.has(m.id)?T("done"):T("open");
+  copy.append(strong,small);const status=document.createElement("span");status.className="status";status.textContent=mastered.has(m.id)?"✦":"";
+  b.append(icon,copy,status);b.addEventListener("click",()=>startMission(i));list.appendChild(b);
+ });
+ $("map-title").textContent=T("map");$("map-note").textContent=T("mapnote");updateProgress();
+}
+function renderCombat(){
+ $("hope-pips").textContent="✦ ".repeat(hope).trim()||"—";$("hope-label").textContent=T("hope");$("hope").textContent=T("useHope");$("hope").disabled=answered||hope<1||!$("answers").children.length;
+ $("hearts").textContent="♥ ".repeat(Math.max(0,energy)).trim()||"—";
+ $("enemy-fill").style.width=(Math.max(0,shield)/(mode==="mission"?missions[activeMission].questions.length:5)*100)+"%";
+ $("energy-label").textContent=T("energy");$("enemy-label").textContent=T("enemy");
+}
+function startMission(i){
+ mode="mission";activeMission=i;questionIndex=0;energy=4;shield=missions[i].questions.length;runCorrect=0;hope=1;revising=false;wrongList=[];revPos=0;removedVals=[];$("next").onclick=null;
+ $("final-open").classList.remove("hidden");$("notes").classList.remove("hidden");$("reward").classList.add("hidden");
+ $("creature").textContent=missions[i].icon;$("enemy-title").textContent=txt(missions[i].enemy);
+ $("enemy-desc").textContent=txt(missions[i].story);
+ $("notes-title").textContent=T("notes");$("notes-text").textContent=txt(missions[i].note);
+ renderMap();renderCombat();renderQuestion();
+}
+function qLabel(){
+ if(mode!=="mission")return `${T("final")} · ${T("question")} ${finalIndex+1} / 5`;
+ if(revising)return `${T("mission")} ${activeMission+1} · ${T("revise")} ${revPos+1} / ${wrongList.length}`;
+ return `${T("mission")} ${activeMission+1} · ${T("question")} ${questionIndex+1} / ${missions[activeMission].questions.length}`;
+}
+function nextLabel(){
+ if(mode!=="mission")return T("next");
+ if(revising)return revPos===wrongList.length-1?T("finish"):T("next");
+ if(questionIndex===missions[activeMission].questions.length-1)return answered&&wrongList.length?T("startRevise"):T("finish");
+ return T("next");
+}
+function currentQ(){return mode==="mission"?missions[activeMission].questions[questionIndex]:finalQuestions[finalIndex];}
+function renderQuestion(){
+ try{
+  answered=false;view="question";const q=currentQ();optionsNow=shuffle(q.opts);
+  $("question-number").textContent=qLabel();
+  $("question").textContent=q[lang];const codeText=(lang==="en"&&q.codeEn)||q.code||"";$("code").textContent=codeText;$("code").classList.toggle("hidden",!codeText);
+  $("answers").innerHTML="";$("feedback").className="feedback hidden";$("feedback").innerHTML="";
+  optionsNow.forEach((opt,i)=>{const b=document.createElement("button");b.type="button";b.className="answer";const letter=document.createElement("span");letter.className="letter";letter.textContent=String.fromCharCode(65+i);const label=document.createElement("span");label.textContent=optText(opt);b.append(letter,label);b.addEventListener("click",()=>answer(opt[0],b));$("answers").appendChild(b);});
+  $("next").disabled=true;$("next").textContent=nextLabel();$("hint").textContent=T("hint");$("toast").textContent="";
+  optionsNow.forEach((o,i)=>{if(removedVals.includes(o[0])){const b=$("answers").children[i];b.disabled=true;b.classList.add("removed");}});
+  renderCombat();renderMap();
+ }catch(e){showError();}
+}
+function answer(value,button){
+ if(answered)return;answered=true;const q=currentQ(),ok=value===q.correct;
+ lastOk=ok;lastToastKey=null;
+ if(ok){shield=Math.max(0,shield-1);if(mode==="mission"){lastToastKey="energyGain";$("toast").textContent=T("energyGain");}}
+ else{energy=Math.max(0,energy-1);lastToastKey=energy===0?"emptyEnergy":"energyLost";$("toast").textContent=T(lastToastKey);}
+ [...$("answers").children].forEach((b,i)=>{b.disabled=true;const op=optionsNow[i];if(op[0]===q.correct)b.classList.add("correct");else if(b===button)b.classList.add("wrong");});
+ lastValue=value;buildFeedback(q,ok,value);
+ $("next").disabled=false;$("hint").textContent=T("hint");
+ renderCombat();
+}
+function buildFeedback(q,ok,value){
+ const box=$("feedback");box.className=`feedback ${ok?"good":"bad"}`;box.innerHTML="";
+ const h=document.createElement("h3");h.textContent=ok?T("correct"):T("wrong");box.append(h);
+ if(!ok){const o=q.opts.find(x=>x[0]===value),t=o?(lang==="et"?o[1]:o[3]):"";if(t){const wn=document.createElement("p");wn.className="why";wn.textContent=`${T("whyNot")} ${t}`;box.append(wn);}}
+ const co=q.opts.find(o=>o[0]===q.correct),a=document.createElement("p");a.textContent=`${T("right")} ${co?optText(co):q.correct}`;
+ const why=document.createElement("p");why.className="why";why.textContent=`${T("why")} ${lang==="et"?q.whyEt:q.whyEn}`;box.append(a,why);
+ if(q.ex){const pre=document.createElement("pre");pre.className="code";pre.textContent=q.ex;box.append(pre);}
+}
+function advance(){
+ if(!answered||view!=="question")return;
+ removedVals=[];
+ if(mode==="final"){finalIndex++;if(finalIndex>=finalQuestions.length){showFinalEnd();return;}renderQuestion();return;}
+ if(revising){revPos++;if(revPos>=wrongList.length){completeMission();return;}questionIndex=wrongList[revPos];renderQuestion();return;}
+ if(questionIndex===missions[activeMission].questions.length-1){if(wrongList.length){revising=true;revPos=0;questionIndex=wrongList[0];renderQuestion();$("toast").textContent=T("reviseIntro");return;}completeMission();return;}
+ questionIndex++;renderQuestion();
+}
+function completeMission(){
+ const m=missions[activeMission];completed.add(m.id);
+ // Mastery is awarded only when every question of this run was answered correctly.
+ lastPassed=runCorrect===missions[activeMission].questions.length;
+ if(lastPassed)mastered.add(m.id);
+ saveProgress();showMissionEnd();
+}
+function showMissionEnd(){
+ const m=missions[activeMission],total=m.questions.length,passed=lastPassed;view="end";
+ renderMap();
+ $("question-number").textContent=T("end");$("question").textContent=T("qend");
+ $("code").classList.add("hidden");$("answers").innerHTML="";
+ $("feedback").className=passed?"feedback good":"feedback bad";$("feedback").innerHTML="";
+ const h=document.createElement("h3");h.textContent=passed?T("retry"):T("notyet");
+ const p=document.createElement("p");p.textContent=passed?T("masteredTag"):`${T("score")}: ${runCorrect} / ${total}`;
+ $("feedback").append(h,p);
+ $("reward").innerHTML="";$("reward").classList.toggle("hidden",!passed);
+ if(passed){
+  const strong=document.createElement("strong");strong.textContent=`✧ ${T("reward")}: ${txt(m.reward)}`;
+  const small=document.createElement("span");small.textContent=T("masteredTag");
+  $("reward").append(strong,small);
+ }
+ $("next").disabled=false;$("next").textContent=T("back");$("next").onclick=()=>{ view="map";$("next").onclick=null;renderMap();$("question").textContent=T("mapnote");$("question-number").textContent=T("map");$("answers").innerHTML="";$("feedback").className="feedback hidden";$("code").classList.add("hidden");$("next").disabled=true;};
+ $("hint").textContent=passed?T("masteredTag"):T("again");updateProgress();
+}
+function refreshAnswered(){
+ const q=currentQ();
+ $("question-number").textContent=qLabel();
+ $("question").textContent=q[lang];const codeText=(lang==="en"&&q.codeEn)||q.code||"";$("code").textContent=codeText;$("code").classList.toggle("hidden",!codeText);
+ [...$("answers").children].forEach((b,i)=>{b.lastChild.textContent=optText(optionsNow[i]);});
+ buildFeedback(q,lastOk,lastValue);
+ $("next").textContent=nextLabel();
+ $("hint").textContent=T("hint");$("toast").textContent=lastToastKey?T(lastToastKey):"";
+ renderCombat();renderMap();
+}
+let runCorrect=0;
+const originalAnswer=answer;
+answer=function(value,button){const before=answered;originalAnswer(value,button);if(!before&&answered){if(value===currentQ().correct){runCorrect++;hope=Math.min(5,hope+1);}else if(mode==="mission"&&!revising)wrongList.push(questionIndex);$("next").textContent=nextLabel();renderCombat();}};
+function showFinal(){
+ mode="final";finalIndex=0;$("next").onclick=null;
+ const pool=shuffle(missions.flatMap(m=>m.questions));
+ finalQuestions=pool.slice(0,5);
+ $("final-open").classList.add("hidden");$("notes").classList.add("hidden");$("reward").classList.add("hidden");
+ $("creature").textContent="🌟";$("enemy-title").textContent=T("finalTitle");$("enemy-desc").textContent=T("finalIntro");
+ energy=5;shield=5;runCorrect=0;hope=1;revising=false;wrongList=[];removedVals=[];renderCombat();renderQuestion();
+}
+function showFinalEnd(){
+ view="finalEnd";
+ $("question-number").textContent=T("final");$("question").textContent=T("finalDone");$("code").classList.add("hidden");$("answers").innerHTML="";
+ $("feedback").className="feedback good";$("feedback").textContent=T("finalDone");
+ $("next").disabled=false;$("next").textContent=T("back");$("next").onclick=()=>{mode="mission";startMission(0);};
+ $("hint").textContent="✦";$("final-open").classList.remove("hidden");
+}
+const englishOptions={
+ "#":"#","Ülalt alla":"Top to bottom","Seob nime age väärtusega 21":"Assigns the value 21 to the name age","Kontrollib, kas age võrdub 21-ga":"Checks whether age equals 21","Prindib arvu ekraanile":"Prints the number on screen","Loob muutuja nimega 21":"Creates a variable named 21",
+ "student_name":"student_name","2student":"2student","student-name":"student-name","class":"class","int":"int","str":"str","float":"float","bool":"bool","False":"False","'False'":"'False'","0.5":"0.5","None":"None","'Python'":"'Python'","'Py thon'":"'Py thon'","'Py+thon'":"'Py+thon'","Viga":"Error","5":"5","2 + 3":"2 + 3","23":"23","==":"==","=":"=", "!=":"!=",">":">","jah":"yes","ei":"no","jah ja ei":"yes and no","Mitte midagi":"Nothing","3 korda":"3 times","2 korda":"2 times","4 korda":"4 times","for":"for","if":"if","def":"def","print":"print","colours[0]":"colours[0]","colours[1]":"colours[1]","colours.first()":"colours.first()","colours[-0]":"colours[-0]","append()":"append()","add()":"add()","push()":"push()","insert_end()":"insert_end()","Tagastab väärtuse funktsiooni kutsujale":"Returns a value to the caller","Prindib alati väärtuse":"Always prints a value","Kordab funktsiooni":"Repeats the function","Loob muutuja":"Creates a variable","hero['name']":"hero['name']","hero.name":"hero.name","hero( name )":"hero( name )","hero[0]":"hero[0]","See salvestab võtme-väärtuse paare":"Stores key-value pairs","See lubab ainult arve":"Allows only numbers","Selle elemendid on alati numbrilise indeksiga":"Its items always have numeric indexes","See on sama mis tekst":"It is the same as text","Ootamatu või ebaühtlane taane":"Unexpected or inconsistent indentation","Teksti kasutamine":"Using text","Pikk muutujanimi":"A long variable name","Kahe täisarvu liitmine":"Adding two integers","NameError":"NameError","SyntaxError":"SyntaxError","IndexError":"IndexError","IndentationError":"IndentationError","//":"//","<!--":"<!--","**":"**","Alt üles":"Bottom to top","Tähestiku järgi":"Alphabetically","Juhuslikult":"Randomly",
+ "Kontrollib, kas age võrdub 21-ga":"Checks whether age equals 21","Prindib arvu ekraanile":"Prints the number on screen","Loob muutuja nimega 21":"Creates a variable named 21",
+ "Mitte kunagi":"Never","function":"function","Teksti kasutamine":"Using text","Pikk muutujanimi":"A long variable name","Kahe täisarvu liitmine":"Adding two integers"
+};
+function optionLabel(value){return lang==="en"?(englishOptions[value]||value):value;}
+function optText(opt){return lang==="en"?(opt[2]||englishOptions[opt[0]]||opt[0]):opt[0];}
+function applyLanguage(){
+ document.documentElement.lang=lang;
+ document.title=lang==="et"?"Pythonia — maagiline Pythoni seiklus":"Pythonia — a magical Python adventure";
+ $("brand-sub").textContent=T("brand");$("eyebrow").textContent=T("eyebrow");$("main-title").textContent=T("title");$("intro").textContent=T("intro");
+ $("language").textContent=lang==="et"?"In English":"Eesti keeles";$("reset").textContent=T("reset");$("save-note").textContent=T("save");
+ $("notes-title").textContent=T("notes");$("final-open").textContent=mastered.size>=N?T("finalReady"):T("finalLocked");
+ renderMap();
+ if(mode==="mission"){
+  $("creature").textContent=missions[activeMission].icon;$("enemy-title").textContent=txt(missions[activeMission].enemy);
+  $("enemy-desc").textContent=txt(missions[activeMission].story);
+  $("notes-text").textContent=txt(missions[activeMission].note);
+ }else{$("enemy-title").textContent=T("finalTitle");$("enemy-desc").textContent=T("finalIntro");}
+ if(view==="question"){if(answered)refreshAnswered();else renderQuestion();}
+ else if(view==="end")showMissionEnd();
+ else if(view==="map"){$("question").textContent=T("mapnote");$("question-number").textContent=T("map");}
+ else if(view==="finalEnd"){$("question-number").textContent=T("final");$("question").textContent=T("finalDone");$("feedback").textContent=T("finalDone");$("next").textContent=T("back");}
+ if(view!=="question")$("toast").textContent=lastToastKey?T(lastToastKey):"";
+ renderCombat();
+}
+function showError(){$("question").textContent=T("err");$("answers").innerHTML="";$("feedback").className="feedback hidden";$("next").disabled=true;}
+$("hope").addEventListener("click",()=>{
+ if(answered||hope<1||view!=="question")return;
+ const kids=[...$("answers").children],wrong=kids.filter((b,i)=>!b.disabled&&optionsNow[i][0]!==currentQ().correct);
+ if(wrong.length<2)return;
+ const pick=shuffle(wrong)[0];removedVals.push(optionsNow[kids.indexOf(pick)][0]);
+ pick.disabled=true;pick.classList.add("removed");hope--;renderCombat();
+});
+$("next").addEventListener("click",advance);
+$("language").addEventListener("click",()=>{lang=lang==="et"?"en":"et";applyLanguage();});
+$("reset").addEventListener("click",()=>{
+ if($("reset").dataset.armed!=="yes"){$("reset").dataset.armed="yes";$("reset").textContent=T("confirm");$("toast").textContent=T("confirm");return;}
+ $("reset").dataset.armed="no";mastered.clear();completed.clear();saveProgress();runCorrect=0;startMission(0);$("reset").textContent=T("reset");$("toast").textContent=T("resetdone");
+});
+$("final-open").addEventListener("click",()=>{if(mastered.size>=N)showFinal();});
+try{runCorrect=0;startMission(0);applyLanguage();}catch(e){showError();}
+</script>
+</body>
+</html>
